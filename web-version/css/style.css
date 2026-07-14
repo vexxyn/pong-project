@@ -1,0 +1,78 @@
+:root{
+    --bg: #0e0e14;
+    --bg-2: #14141c;
+    --fg: #ebebf5;
+    --accent: #5ac8fa;
+    --accent-dim: #3c7896;
+    --muted: #6e6e7d;
+    --warn: #fa6e6e;
+    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  }
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    background: radial-gradient(ellipse at center, var(--bg-2) 0%, var(--bg) 70%);
+    color: var(--fg);
+    font-family: var(--mono);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    user-select:none;
+  }
+  #wrap{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding: 16px;
+  }
+  #stage{
+    position:relative;
+    border: 1px solid #2a2a36;
+    box-shadow: 0 0 0 1px rgba(90,200,250,0.06), 0 20px 60px rgba(0,0,0,0.6);
+    border-radius: 6px;
+    overflow:hidden;
+    background: var(--bg);
+  }
+  canvas{ display:block; }
+  /* subtle scanline texture — the one signature flourish, kept quiet */
+  #scanlines{
+    position:absolute; inset:0; pointer-events:none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.018) 0px,
+      rgba(255,255,255,0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    mix-blend-mode: overlay;
+  }
+  #hint{
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-align:center;
+    line-height:1.6;
+  }
+  #hint b{ color: var(--fg); font-weight:600; }
+  .kbd{
+    display:inline-block; padding:1px 6px; border:1px solid #3a3a48;
+    border-radius:3px; background:#1a1a24; color:var(--fg); font-size:11px;
+  }
+  #soundToggle{
+    position:absolute; top:10px; right:12px;
+    background:none; border:1px solid #2a2a36; color:var(--muted);
+    font-family:var(--mono); font-size:11px; padding:4px 8px; border-radius:4px;
+    cursor:pointer; letter-spacing:0.05em; z-index:5;
+  }
+  #soundToggle:hover{ color:var(--fg); border-color:var(--accent-dim); }
+  #mobileControls{ display:none; }
+  @media (max-width: 620px){
+    #mobileControls{
+      display:flex; justify-content:space-between; width:100%; gap:12px; margin-top:4px;
+    }
+    .mctrl{ display:flex; flex-direction:column; gap:8px; }
+    .mbtn{
+      width:56px; height:56px; border-radius:50%;
+      border:1px solid #2a2a36; background:#171720; color:var(--fg);
+      font-size:18px; display:flex; align-items:center; justify-content:center;
+      touch-action:none;
+    }
+    .mbtn:active{ background: var(--accent-dim); }
+  }

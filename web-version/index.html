@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pong — Modern Edition</title>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="game" width="900" height="600"></canvas>
+    <div id="scanlines"></div>
+    <button id="soundToggle">SOUND: ON</button>
+  </div>
+  <div id="hint">
+    Player 1: <span class="kbd">W</span><span class="kbd">S</span> &nbsp;•&nbsp;
+    Player 2: <span class="kbd">↑</span><span class="kbd">↓</span> &nbsp;•&nbsp;
+    <span class="kbd">ESC</span> pause &nbsp;•&nbsp;
+    <span class="kbd">ENTER</span> confirm &nbsp;•&nbsp;
+    <span class="kbd">↑</span><span class="kbd">↓</span> navigate menu
+  </div>
+  <div id="mobileControls">
+    <div class="mctrl">
+      <button class="mbtn" data-key="p1up">▲</button>
+      <button class="mbtn" data-key="p1down">▼</button>
+    </div>
+    <div class="mctrl">
+      <button class="mbtn" data-key="enter" style="width:64px;border-radius:8px;font-size:12px;">OK</button>
+      <button class="mbtn" data-key="esc" style="width:64px;border-radius:8px;font-size:11px;">PAUSE</button>
+    </div>
+    <div class="mctrl">
+      <button class="mbtn" data-key="p2up">▲</button>
+      <button class="mbtn" data-key="p2down">▼</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/game.js"></script>
+
+</body>
+</html>
